@@ -1,0 +1,65 @@
+#include <iostream>
+using namespace std;
+
+void printBoard(char b[9]) {
+    cout << " " << b[0] << " | " << b[1] << " | " << b[2] << endl;
+    cout << "---+---+---" << endl;
+    cout << " " << b[3] << " | " << b[4] << " | " << b[5] << endl;
+    cout << "---+---+---" << endl;
+    cout << " " << b[6] << " | " << b[7] << " | " << b[8] << endl;
+}
+
+bool isWin(char b[9], char p) {
+    if (b[0]==p && b[1]==p && b[2]==p) return true;
+    if (b[3]==p && b[4]==p && b[5]==p) return true;
+    if (b[6]==p && b[7]==p && b[8]==p) return true;
+    if (b[0]==p && b[3]==p && b[6]==p) return true;
+    if (b[1]==p && b[4]==p && b[7]==p) return true;
+    if (b[2]==p && b[5]==p && b[8]==p) return true;
+    if (b[0]==p && b[4]==p && b[8]==p) return true;
+    if (b[2]==p && b[4]==p && b[6]==p) return true;
+    return false;
+}
+
+bool isDraw(char b[9]) {
+    if (b[0]!='X' && b[0]!='O') return false;
+    if (b[1]!='X' && b[1]!='O') return false;
+    if (b[2]!='X' && b[2]!='O') return false;
+    if (b[3]!='X' && b[3]!='O') return false;
+    if (b[4]!='X' && b[4]!='O') return false;
+    if (b[5]!='X' && b[5]!='O') return false;
+    if (b[6]!='X' && b[6]!='O') return false;
+    if (b[7]!='X' && b[7]!='O') return false;
+    if (b[8]!='X' && b[8]!='O') return false;
+    return true;
+}
+
+int main() {
+    char board[9] = {'1','2','3','4','5','6','7','8','9'};
+    char player = 'X';
+    int moves = 0;
+
+    printBoard(board);
+
+    turn1:
+    cout << "Player " << player << ", enter position (1-9): " << endl;
+    int pos1; cin >> pos1;
+    if (pos1<1 || pos1>9 || board[pos1-1]=='X' || board[pos1-1]=='O') { cout<<"Invalid"<<endl; goto turn1; }
+    board[pos1-1]=player; moves++;
+    printBoard(board);
+    if (isWin(board,player)) { cout<<"Player "<<player<<" wins"<<endl; return 0; }
+    if (isDraw(board)) { cout<<"Draw"<<endl; return 0; }
+    player=(player=='X')?'O':'X';
+
+    turn2:
+    cout << "Player " << player << ", enter position (1-9): " << endl;
+    int pos2; cin >> pos2;
+    if (pos2<1 || pos2>9 || board[pos2-1]=='X' || board[pos2-1]=='O') { cout<<"Invalid"<<endl; goto turn2; }
+    board[pos2-1]=player; moves++;
+    printBoard(board);
+    if (isWin(board,player)) { cout<<"Player "<<player<<" wins"<<endl; return 0; }
+    if (isDraw(board)) { cout<<"Draw"<<endl; return 0; }
+    player=(player=='X')?'O':'X';
+    return 0;
+}
+
